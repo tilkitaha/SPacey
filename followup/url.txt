@@ -1,0 +1,1 @@
+https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+tid,toi,ra,dec,st_tmag,pl_tranmid,pl_tranmiderr1,pl_tranmiderr2,pl_orbper,pl_orbpererr1,pl_orbpererr2,pl_trandurh,pl_trandep,tfopwg_disp,rowupdate+from+toi+where+tfopwg_disp=%27PC%27+order+by+toi&format=csv
