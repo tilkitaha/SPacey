@@ -1,4 +1,10 @@
-# SPacey · Ranking Kepler transit signals
+# SPacey · Exoplanet follow-up planning and machine learning
+
+**[TESS telescope scheduler](followup/README.md) · [Interactive planner download](https://raw.githubusercontent.com/tilkitaha/SPacey/main/followup/SPacey_TESS.html) · [160-hour schedule](followup/schedule_160h.csv)**
+
+How can a single telescope cover more targets when transit predictions become uncertain? Using a real NASA archive snapshot of 4,787 TESS candidates, SPacey found 553 feasible observing windows in a simulated 30-night campaign. With a 160-hour cap, mixed-integer optimization scheduled **62 distinct candidates** versus 60 and 56 for two greedy policies. All three covered 11 priority targets. These are simulated allocations. The independent Kepler experiment below evaluates catalog ranking on historical labels.
+
+## Kepler · Ranking transit signals
 
 If reviewers could inspect only **one in five** catalog entries, how many confirmed planets would appear in that shortlist?
 
