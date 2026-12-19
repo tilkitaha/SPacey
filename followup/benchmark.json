@@ -1,0 +1,27 @@
+{
+  "archive": 4787,
+  "screened": 2720,
+  "windows": 553,
+  "unique": 258,
+  "urgent": 14,
+  "earliest": {
+    "targets": 75,
+    "urgent": 0,
+    "hours": 193.81
+  },
+  "risk_first": {
+    "targets": 56,
+    "urgent": 10,
+    "hours": 201.81
+  },
+  "priority_earliest": {
+    "targets": 70,
+    "urgent": 11,
+    "hours": 199.41
+  },
+  "optimized": {
+    "targets": 74,
+    "urgent": 11,
+    "hours": 200.84
+  }
+}
