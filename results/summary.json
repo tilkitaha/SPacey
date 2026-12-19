@@ -1,0 +1,124 @@
+{
+  "rows": 9564,
+  "hosts": 8214,
+  "excluded": 364,
+  "labeled": 7327,
+  "positive": 2746,
+  "candidates": 1873,
+  "prevalence": 0.37477821755152174,
+  "source": "https://exoplanetarchive.ipac.caltech.edu/TAP/sync?query=select+kepid,kepoi_name,koi_disposition,koi_pdisposition,koi_period,koi_duration,koi_depth,koi_impact,koi_model_snr,koi_steff,koi_slogg,koi_srad,koi_kepmag+from+cumulative&format=csv",
+  "scores": [
+    {
+      "fold": "pooled",
+      "model": "linear",
+      "n": 7327,
+      "ap": 0.6590408928915966,
+      "auc": 0.8065086594571167,
+      "precision20": 0.6907849829351536
+    },
+    {
+      "fold": "pooled",
+      "model": "trees",
+      "n": 7327,
+      "ap": 0.953341032957069,
+      "auc": 0.9745557547697327,
+      "precision20": 0.9713310580204778
+    },
+    {
+      "fold": "depth_under_500ppm",
+      "model": "linear",
+      "n": 3655,
+      "ap": 0.5264581221478659,
+      "auc": 0.6738247903075489,
+      "precision20": 0.5636114911080712
+    },
+    {
+      "fold": "depth_under_500ppm",
+      "model": "trees",
+      "n": 3655,
+      "ap": 0.924538045533841,
+      "auc": 0.9557477477477477,
+      "precision20": 0.957592339261286
+    },
+    {
+      "fold": 0,
+      "model": "linear",
+      "n": 1492,
+      "ap": 0.6770960460436919,
+      "auc": 0.8184655721330919,
+      "precision20": 0.7046979865771812
+    },
+    {
+      "fold": 0,
+      "model": "trees",
+      "n": 1492,
+      "ap": 0.9568870888128503,
+      "auc": 0.9722242715563146,
+      "precision20": 0.9765100671140939
+    },
+    {
+      "fold": 1,
+      "model": "linear",
+      "n": 1438,
+      "ap": 0.6345141098170035,
+      "auc": 0.8023494953997008,
+      "precision20": 0.6829268292682927
+    },
+    {
+      "fold": 1,
+      "model": "trees",
+      "n": 1438,
+      "ap": 0.9490671911415152,
+      "auc": 0.9759553447306146,
+      "precision20": 0.9686411149825784
+    },
+    {
+      "fold": 2,
+      "model": "linear",
+      "n": 1479,
+      "ap": 0.6981237657960017,
+      "auc": 0.8058723768344015,
+      "precision20": 0.735593220338983
+    },
+    {
+      "fold": 2,
+      "model": "trees",
+      "n": 1479,
+      "ap": 0.959000027792125,
+      "auc": 0.9742515336017297,
+      "precision20": 0.9694915254237289
+    },
+    {
+      "fold": 3,
+      "model": "linear",
+      "n": 1475,
+      "ap": 0.6626116609768076,
+      "auc": 0.8095696287691219,
+      "precision20": 0.6847457627118644
+    },
+    {
+      "fold": 3,
+      "model": "trees",
+      "n": 1475,
+      "ap": 0.956883453524799,
+      "auc": 0.9791933130722866,
+      "precision20": 0.976271186440678
+    },
+    {
+      "fold": 4,
+      "model": "linear",
+      "n": 1443,
+      "ap": 0.636609000884714,
+      "auc": 0.8008995095481581,
+      "precision20": 0.6770833333333334
+    },
+    {
+      "fold": 4,
+      "model": "trees",
+      "n": 1443,
+      "ap": 0.9430349614119414,
+      "auc": 0.971599707815924,
+      "precision20": 0.96875
+    }
+  ]
+}
