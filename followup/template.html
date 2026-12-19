@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPacey • TESS observation planner</title>
+<style>
+*{box-sizing:border-box}body{background:#091424;color:#edf5ff;margin:0;font:15px/1.5 system-ui,sans-serif;--mint:#66ecd0;--gold:#ffca72;--grey:#adc2d8;--line:#283c51}
+main{max-width:1080px;padding:24px;margin:auto}header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:18px;font-size:21px;font-weight:bold}small,b{font:600 12px monospace;letter-spacing:1px;color:var(--mint)}h1{font-size:clamp(29px,4vw,44px);line-height:1.15;letter-spacing:-1.6px;margin:26px 0 8px}h2{font-size:18px;margin:0}p,footer{margin:6px 0 18px;color:var(--grey)}button,select{cursor:pointer;background:#162941;border:1px solid var(--line);padding:10px 14px;border-radius:8px;color:white;font:inherit}button[aria-pressed=true]{color:#091424;background:var(--mint);font-weight:bold}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}article,section{border:1px solid var(--line);background:#102036;padding:20px;border-radius:14px}strong{font-size:36px;color:var(--mint)}.track{height:9px;background:#293f59;border-radius:4px;margin:5px 0 11px}.track div{height:100%;border-radius:4px;background:#89a7fa}.track:last-child div{background:var(--mint)}.wrap{overflow:auto}#chart{min-width:650px;margin:12px 0}.lane{position:relative;background:repeating-linear-gradient(90deg,#26394f 0 1px,transparent 1px 16.66667%);height:22px;border-bottom:1px solid #1e324a;margin:0 20px 0 80px}.label{position:absolute;left:-77px;color:var(--grey);font:13px monospace;top:3px}.block{border:0;position:absolute;top:2px;height:17px;padding:0;border-radius:3px;background:var(--mint);color:#091424;font:11px monospace;white-space:nowrap;overflow:hidden}.hot{background:var(--gold)}.ticks{display:flex;justify-content:space-between;margin:0 2px 6px 62px;color:var(--grey);font:12px monospace}#detail{padding:14px;border:1px solid #405876;border-radius:10px;margin-top:12px}a{color:var(--mint)}footer{margin-top:20px;font-size:13px}#download{font-size:14px}.block:focus{outline:2px solid white}
+@media(max-width:680px){main{padding:14px}.split{grid-template-columns:1fr}section,article{padding:14px}}
+</style>
+<main><header><span>◉ SPacey &nbsp; / &nbsp; TESS</span><small>SIMULATION &nbsp; · &nbsp; JAN 2027 &nbsp; · &nbsp; UTC</small></header>
+<h1>One telescope, 30 nights</h1><p>Choose an observing budget. The planner prioritizes candidates with increasing timing uncertainty, then fits as many distinct targets as possible into the remaining windows.</p>
+<nav><div><button>120 h</button> <button aria-pressed="true">160 h</button> <button>200 h</button></div><a id="download" href="#">Export selected schedule (CSV)</a></nav>
+<div class="split"><article><b>OPTIMIZED SCHEDULE</b><div id="metric"></div><p id="description"></p><span id="difference"></span></article><article><h2>Targets within the same cap</h2><div id="bars"></div></article></div>
+<section><div class="row"><h2>Observation windows</h2><span style="color:var(--gold)">● Timing risk ≥ 30 min in 2029</span></div>
+<p>Select a block for timing and altitude. Each row starts on the evening shown and crosses midnight. Scroll horizontally on mobile.</p><div id="detail" aria-live="polite"></div><div class="wrap"><div id="chart"></div></div></section>
+<footer>NASA Exoplanet Archive • 4,787 TESS candidates • 553 feasible windows • hypothetical site 28.3° N, 16.5° W. Budget covers padded observing blocks. Ten-minute changeovers constrain spacing. Times assume linear ephemerides with independent epoch and period errors. Weather, Moon, instrument sensitivity and newer timing solutions require independent checks. No telescope time was used or reserved. <a href="https://github.com/tilkitaha/SPacey/tree/main/followup">Methods and source</a></footer></main>
+<script>
+const [plans,bench]=__PAYLOAD__, $=x=>document.getElementById(x);
+function details(r){$('detail').innerHTML='<b>TOI '+r[0]+' · TIC '+r[8]+'</b> &nbsp; '+r[1].replace('T',' ')+' → '+r[2].replace('T',' ')+' UTC<br>Midpoint '+r[3].slice(11)+' · Timing σ '+r[5].toFixed(1)+' min → '+r[4].toFixed(1)+' min in 2029 · Minimum altitude '+r[6].toFixed(1)+'° · T mag '+r[7].toFixed(2)}
+function render(cap){
+ const a=plans[cap],v=bench.filter(r=>r.cap===cap),best=v[2],diff=best.targets-Math.max(v[0].targets,v[1].targets);
+ document.querySelectorAll('nav button').forEach(b=>{b.setAttribute('aria-pressed',parseInt(b.textContent)===cap);b.onclick=()=>render(parseInt(b.textContent))});
+ $('metric').innerHTML='<strong>'+a.length+'</strong> distinct targets';$('description').textContent=best.hours+' hours scheduled · '+best.urgent+' of 14 priority targets';
+ $('difference').textContent='+'+diff+' targets vs. the stronger greedy policy. Both cover '+best.urgent+' priority targets.';
+ $('bars').innerHTML=v.map((r,i)=>'<div class="row"><span>'+['Priority, then earliest finish','Priority, then shortest block','Mixed-integer optimization'][i]+'</span><span>'+r.targets+'</span></div><div class="track"><div style="width:'+100*r.targets/a.length+'%"></div></div>').join('');
+ $('chart').innerHTML='<div class="ticks">'+['19:00','21:00','23:00','01:00','03:00','05:00','07:00'].map(t=>'<span>'+t+'</span>').join('')+'</div>';
+ const origin=Date.parse('2027-01-01T19:00:00Z');
+ for(let i=0;i<30;i++){
+ let lane=document.createElement('div');lane.className='lane';lane.innerHTML='<span class="label">Jan '+String(i+1).padStart(2,'0')+'</span>';
+ for(let r of a){let offset=(Date.parse(r[1]+'Z')-origin)/3600000-24*i;if(offset<0||offset>=12)continue;
+ let b=document.createElement('button');b.className='block'+(r[4]>=30?' hot':'');b.style.left=offset*100/12+'%';b.style.width=(Date.parse(r[2]+'Z')-Date.parse(r[1]+'Z'))/432000+'%';b.textContent=r[0];b.onclick=()=>details(r);lane.appendChild(b)}
+ $('chart').appendChild(lane)}
+ details(a.find(r=>r[4]>=30));
+ const csv='toi,start_utc,end_utc,mid_utc,sigma_2029_min,sigma_now_min,min_alt_deg,tmag,tic\n'+a.map(r=>r.join(',')).join('\n');
+ $('download').href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);$('download').download='SPacey_'+cap+'h.csv'
+}
+render(160)
+</script></html>
