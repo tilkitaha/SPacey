@@ -1,0 +1,10 @@
+cap,policy,targets,urgent,hours
+120,priority_earliest,38,11,119.54
+120,priority_shortest,44,11,117.91
+120,optimized,45,11,118.78
+160,priority_earliest,56,11,158.78
+160,priority_shortest,60,11,159.4
+160,optimized,62,11,159.01
+200,priority_earliest,70,11,199.41
+200,priority_shortest,64,11,173.53
+200,optimized,73,11,198.82
